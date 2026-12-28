@@ -174,7 +174,7 @@ class MinimumMagnitudeAndAzimuth(ReferenceFilterBase):
                     a_ref = np.array([np.cos(a_ref), np.sin(a_ref)])
 
                 j_theta += \
-                    w * (xi_di.T / np.linalg.norm(xi_di) -
+                    w * (xi_di.T / (np.linalg.norm(xi_di) + toolbox.constants.EPSILON) -
                             self._lambda * a_ref.T) @ self._q_matrix[i: i + cols]
 
             i += cols

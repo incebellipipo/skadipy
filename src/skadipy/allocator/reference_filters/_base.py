@@ -16,7 +16,6 @@
 
 import typing
 import numpy as np
-import scipy
 
 
 from ... import toolbox
@@ -164,4 +163,4 @@ class ReferenceFilterBase(allocator.AllocatorBase):
             matrix=b_matrix, weights=w_matrix)
 
         # Nullspace of B, $Q \in \mathcal{N}(B)$
-        self._q_matrix = scipy.linalg.null_space(b_matrix)
+        self._q_matrix = toolbox.null_space(b_matrix)

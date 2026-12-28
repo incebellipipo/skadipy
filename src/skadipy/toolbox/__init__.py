@@ -16,7 +16,8 @@
 
 from . import _derivative as derivative
 from ._weighted_pseudo_inverse import *
+from ._null_space import null_space
 from . import _constants as constants
 
 from pyquaternion import Quaternion
-from shapely.geometry.point import Point
+from ._point import Point

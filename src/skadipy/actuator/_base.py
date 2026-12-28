@@ -19,8 +19,8 @@ from abc import ABC, abstractmethod
 
 import numpy as np
 import pyquaternion as quat
-from shapely import geometry
 
+from ..toolbox import Point
 from ._type import ConfigurationType
 
 
@@ -29,7 +29,7 @@ class ActuatorBase(ABC):
 
     def __init__(
         self,
-        position: geometry.Point = geometry.Point(),
+        position: Point = Point(),
         orientation: quat.Quaternion = quat.Quaternion(),
         weight: float = float(1.0),
         extra_attributes: typing.Dict[str, float] = { 'rate_limit': None, 'saturation_limit': None },
@@ -37,7 +37,7 @@ class ActuatorBase(ABC):
         """
         Base actuator.
 
-        @type position: geometry.Point
+        @type position: Point
         @param position: The position of the actuator.
         @type orientation: quat.Quaternion
         @param orientation: The orientation of the actuator.
