@@ -4,7 +4,8 @@ on: [push]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: Python 3.8 and 3.9 are not available on newer Ubuntu runners
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version:
@@ -14,7 +15,7 @@ jobs:
         - "3.9"
         - "3.8"
         # - "3.7"
-        ## github actions didn't support python 3.7 with ubuntu-latest (24.04)
+        ## github actions didn't support python 3.7 with ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
       - name: Set up Python ${{ matrix.python-version }}
