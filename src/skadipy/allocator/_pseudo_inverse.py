@@ -75,7 +75,7 @@ class PseudoInverse(AllocatorBase):
         # Compute the weighted pseudo-inverse
         b_w_pinv = weighted_pseudo_inverse(b_matrix, w_matrix)
 
-        Q_w = np.eye(w_matrix.shape[0], dtype=np.float32) - b_matrix.T @ b_matrix
+        Q_w = np.eye(w_matrix.shape[0], dtype=np.float32) - b_w_pinv @ b_matrix
 
         fd = np.reshape(self._fd, (self._fd.shape[0], 1))
 
