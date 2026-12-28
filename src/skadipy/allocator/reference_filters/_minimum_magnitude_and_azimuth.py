@@ -168,7 +168,7 @@ class MinimumMagnitudeAndAzimuth(ReferenceFilterBase):
             if cols == 2:
                 # This is for azimuthal actuators
                 a_ref = a.extra_attributes.get('reference_angle', None)
-                if not a_ref:
+                if a_ref is None:
                     a_ref = xi_ref / (np.linalg.norm(xi_ref) + toolbox.constants.EPSILON)
                 else:
                     a_ref = np.array([np.cos(a_ref), np.sin(a_ref)])
